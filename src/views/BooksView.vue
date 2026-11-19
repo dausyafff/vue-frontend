@@ -5,6 +5,7 @@ import api from "../api";
 const books = ref([]);
 const loading = ref(true);
 const error = ref(null);
+const keyword = ref("");
 
 async function fetchBooks() {
   try {
@@ -16,6 +17,15 @@ async function fetchBooks() {
     loading.value = false;
   }
 }
+const filteredBooks = computed(() => {
+  const q = keyword.value.trim().toLowerCase();
+  if (q === "") return books.value;
+
+  return books.value.filter((book) =>{
+    (book.title ?? "").toLowerCase().includes(q) ||
+    (book.author ?? "").toLowerCase().includes(q)
+  })
+})
 
 onMounted(fetchBooks);
 </script>
@@ -26,7 +36,7 @@ onMounted(fetchBooks);
 
     <p v-if="loading">Memuat...</p>
     <p v-else-if="error">{{ error }}</p>
-    <p v-else-if="books.length === 0">Belum ada data buku.</p>
+    <p v-else-if="filteredBooks.length === 0">Belum ada data buku.</p>
 
     <table v-else border="1" cellpadding="8">
       <thead>
@@ -37,7 +47,7 @@ onMounted(fetchBooks);
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(book, index) in books" :key="book.id">
+        <tr v-for="(book, index) in filteredBooks" :key="book.id">
           <td>{{ index + 1 }}</td>
           <td>{{ book.title }}</td>
           <td>{{ book.author }}</td>
