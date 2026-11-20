@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import api from "../api";
 
 const books = ref([]);
@@ -33,6 +33,13 @@ onMounted(fetchBooks);
 <template>
   <div style="padding: 2rem">
     <h1>Daftar Buku</h1>
+
+    <input type="text"
+      v-model="keyword"
+      placeholder="Cari buku berdasarkan judul atau penulis"
+    />
+
+    <p>Menampilkan {{ filteredBooks.length }} buku</p>
 
     <p v-if="loading">Memuat...</p>
     <p v-else-if="error">{{ error }}</p>
