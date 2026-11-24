@@ -9,6 +9,13 @@ const total = computed(() => {
   const subtotal = harga.value * jumlah.value
   return subtotal - (subtotal * diskon.value) / 100
 })
+const promo = computed(() => {
+  if (diskon.value > 0) {
+    return `Diskon ${diskon.value}%`
+  } else {
+    return 'Tidak ada diskon'
+  }
+})
 </script>
 
 <template>
@@ -29,6 +36,6 @@ const total = computed(() => {
     </p>
 
     <h2>Total: {{ total }}</h2>
-    <h2>Total Setelah Diskon: {{ total / jumlah.value || 0 }}</h2>
+    <h2>Promo: {{ promo }}</h2>
   </div>
 </template>
