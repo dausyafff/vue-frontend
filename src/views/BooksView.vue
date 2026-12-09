@@ -1,11 +1,22 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
+import { useRouter } from "vue-router";
+import { useAuthStore } from "../stores/auth";
 import api from "../api";
 
 const books = ref([]);
 const loading = ref(true);
 const error = ref(null);
 const keyword = ref("");
+
+const auth = useAuthStore();
+const router = useRouter();
+
+async function handleLogout(){
+  await auth.logout()
+  router.push({name: "login"
+  })
+}
 
 async function fetchBooks() {
   try {
@@ -33,6 +44,10 @@ onMounted(fetchBooks);
 <template>
   <div style="padding: 2rem">
     <h1>Daftar Buku</h1>
+    <p>
+      Login sebagai <strong>{{ auth.user?.name }}</strong>
+      <button @click="handleLogout" style="margin-left: 1rem">Logout</button>
+    </p>
 
     <input type="text"
       v-model="keyword"
