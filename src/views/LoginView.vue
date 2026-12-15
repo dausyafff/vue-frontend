@@ -13,16 +13,19 @@ const loading = ref(false);
 const errorMessage = ref('');
 
 async function handleLogin() {
-  loading.value = true;
-  errorMessage.value = '';
+  loading.value = true
+  errorMessage.value = ''
 
   try {
-    await auth.login(email.value, password.value);
-    router.push({ name: 'books' });
-  } catch (error) {
-    errorMessage.value = error.response?.data?.message || "Terjadi Kesalahan, coba lagi";
+    await auth.login(email.value, password.value)
+    console.log('isLoggedIn:', auth.isLoggedIn)
+    const result = await router.push({ name: 'books' })
+    console.log('hasil navigasi:', result)
+  } catch (e) {
+    console.error('ERROR LOGIN:', e)
+    errorMessage.value = e.response?.data?.message || e.message
   } finally {
-    loading.value = false;
+    loading.value = false
   }
 }
 </script>

@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import BooksView from '../views/BooksView.vue'
 import LoginView from '../views/LoginView.vue'
-import BelajarView from '../views/BelajarView.vue'
+import BelajarView from '../views/Belajar.vue'
 
 const router = createRouter({
   history: createWebHistory(),

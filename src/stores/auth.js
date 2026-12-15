@@ -8,12 +8,19 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isLoggedIn = computed( () => !!token.value)
 
-  async function login(email, password){
-    const response = await api.post('/login', {email, password})
-    token.value = response.data.token
-    user.value = response.data.user
+  async function login(email, password) {
+    const response = await api.post('/login', { email, password })
+    console.log('RESPON LOGIN:', response.data)
 
-    localStorage.setItem('token', token.value)
+    const newToken = response.data.token
+    if (!newToken) {
+      throw new Error('Token tidak ditemukan di respons: ' + JSON.stringify(response.data))
+    }
+
+    token.value = newToken
+    user.value = response.data.user ?? null
+
+    localStorage.setItem('token', newToken)
     localStorage.setItem('user', JSON.stringify(user.value))
   }
 

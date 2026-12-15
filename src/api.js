@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
 })
 
 api.interceptors.response.use(
-  (reponse) => response,
+  (response) => response,
   (error) => {
     const status = error.response?.status
     const isLoginRequest = error.config?.url === "/login"
