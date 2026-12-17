@@ -1,3 +1,4 @@
-curl http://localhost:8000/api/books \
-  -H "Accept: application/json" \
-  -H "Authorization: 16|OMr5zCuTlq9z5H40LNYRRh6f3BVddUTYWshD5LpFac82636f"
+### Tes books dengan token
+GET http://localhost:8000/api/books
+Accept: application/json
+Authorization: Bearer 16|OMr5zCuTlq9z5H40LNYRRh6f3BVddUTYWshD5LpFac82636f

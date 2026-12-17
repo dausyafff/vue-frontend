@@ -28,14 +28,26 @@ async function fetchBooks() {
     loading.value = false;
   }
 }
-const filteredBooks = computed(() => {
-  const q = keyword.value.trim().toLowerCase();
-  if (q === "") return books.value;
+async function deleteBook(book) {
+  if (!confirm(`Hapus buku "${book.title}"?`)) return
 
-  return books.value.filter((book) =>{
-    (book.title ?? "").toLowerCase().includes(q) ||
-    (book.author ?? "").toLowerCase().includes(q)
-  })
+  try {
+    await api.delete(`/books/${book.id}`)
+    // Buang dari daftar lokal, tanpa request ulang
+    books.value = books.value.filter((b) => b.id !== book.id)
+  } catch (e) {
+    alert('Gagal menghapus buku')
+  }
+}
+const filteredBooks = computed(() => {
+  const q = keyword.value.trim().toLowerCase()
+  if (q === '') return books.value
+
+  return books.value.filter(
+    (book) =>
+      (book.title ?? '').toLowerCase().includes(q) ||
+      (book.author ?? '').toLowerCase().includes(q)
+  )
 })
 
 onMounted(fetchBooks);
@@ -53,6 +65,9 @@ onMounted(fetchBooks);
       v-model="keyword"
       placeholder="Cari buku berdasarkan judul atau penulis"
     />
+    <p>
+      <RouterLink :to="{ name: 'books.create' }">+ Tambah Buku</RouterLink>
+    </p>
 
     <p>Menampilkan {{ filteredBooks.length }} buku</p>
 
@@ -66,6 +81,8 @@ onMounted(fetchBooks);
           <th>No</th>
           <th>Judul</th>
           <th>Penulis</th>
+          <th>Aksi</th>
+          <th>Tahun</th>
         </tr>
       </thead>
       <tbody>
@@ -73,6 +90,11 @@ onMounted(fetchBooks);
           <td>{{ index + 1 }}</td>
           <td>{{ book.title }}</td>
           <td>{{ book.author }}</td>
+          <td>{{ book.year }}</td>
+          <td>
+            <RouterLink :to="{ name: 'books.edit', params: { id: book.id } }">Edit</RouterLink>
+            <button @click="() => deleteBook(book)">Hapus</button>
+          </td>
         </tr>
       </tbody>
     </table>

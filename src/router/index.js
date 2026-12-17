@@ -1,8 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import BooksView from '../views/BooksView.vue'
+import BookFormView from '../views/BookFormView.vue'
 import LoginView from '../views/LoginView.vue'
-import BelajarView from '../views/Belajar.vue'
+import Belajar from '../views/Belajar.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -15,19 +16,29 @@ const router = createRouter({
       component: BooksView,
       meta: { requiresAuth: true },
     },
-    { path: '/belajar', name: 'belajar', component: BelajarView },
+    {
+      path: '/books/create',
+      name: 'books.create',
+      component: BookFormView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/books/:id/edit',
+      name: 'books.edit',
+      component: BookFormView,
+      meta: { requiresAuth: true },
+    },
+    { path: '/belajar', name: 'belajar', component: Belajar },
   ],
 })
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
 
-  // Halaman butuh login, tapi belum login → ke /login
   if (to.meta.requiresAuth && !auth.isLoggedIn) {
     return { name: 'login' }
   }
 
-  // Sudah login tapi buka /login → ke /books
   if (to.name === 'login' && auth.isLoggedIn) {
     return { name: 'books' }
   }

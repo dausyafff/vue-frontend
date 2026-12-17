@@ -4,7 +4,7 @@ import api from '../api'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref(localStorage.getItem('token'))
-  const user = ref(JSON.parse(localStorage.getItem('user') || '{}'))
+  const user = ref(JSON.parse(localStorage.getItem('user') || 'null'))
 
   const isLoggedIn = computed( () => !!token.value)
 
@@ -31,7 +31,7 @@ export const useAuthStore = defineStore('auth', () => {
       // abaikan: tetap bersihkan data lokal
     }
     token.value = null
-    user.value = {}
+    user.value = null
     localStorage.removeItem('token')
     localStorage.removeItem('user')
   }
