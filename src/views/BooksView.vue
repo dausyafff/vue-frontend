@@ -2,6 +2,7 @@
 import { ref, onMounted, computed } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
+import BookTable from "../components/BookTable.vue";
 import api from "../api";
 
 const books = ref([]);
@@ -75,28 +76,7 @@ onMounted(fetchBooks);
     <p v-else-if="error">{{ error }}</p>
     <p v-else-if="filteredBooks.length === 0">Belum ada data buku.</p>
 
-    <table v-else border="1" cellpadding="8">
-      <thead>
-        <tr>
-          <th>No</th>
-          <th>Judul</th>
-          <th>Penulis</th>
-          <th>Aksi</th>
-          <th>Tahun</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="(book, index) in filteredBooks" :key="book.id">
-          <td>{{ index + 1 }}</td>
-          <td>{{ book.title }}</td>
-          <td>{{ book.author }}</td>
-          <td>{{ book.year }}</td>
-          <td>
-            <RouterLink :to="{ name: 'books.edit', params: { id: book.id } }">Edit</RouterLink>
-            <button @click="() => deleteBook(book)">Hapus</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <BookTable v-else :books="filteredBooks" @delete="deleteBook" />
+
   </div>
 </template>
